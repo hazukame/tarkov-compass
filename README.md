@@ -6,7 +6,7 @@
 
 Your quests on the map, the way to them and the price of every item, right next to Escape from Tarkov.
 
-**[Download for Windows](Tarkov%20Compass.exe?raw=true)**
+**[Download for Windows](https://github.com/hazukame/tarkov-compass/releases/latest/download/Tarkov.Compass.exe)**
 
 </div>
 

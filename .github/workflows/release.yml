@@ -1,0 +1,26 @@
+# Puts Tarkov Compass.exe on the Releases page each time a new one is pushed.
+# The version number comes from Cargo.toml.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: ["Tarkov Compass.exe", ".github/workflows/release.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: Download **Tarkov Compass.exe** below and run it, there is nothing to install. It isn't signed, so if Windows stops it, click "More info", then "Run anyway".
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          version=${version%.0}
+          file="Tarkov Compass.exe#Tarkov Compass.exe"
+          gh release create "v$version" "$file" --title "Tarkov Compass $version" --notes "$NOTES" --generate-notes ||
+            gh release upload "v$version" "$file" --clobber
