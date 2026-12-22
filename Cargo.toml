@@ -1,0 +1,48 @@
+[package]
+name = "tarkov-compass"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+async-channel = "2"
+dirs = "6"
+memchr = "2"
+ureq = { version = "3", default-features = false, features = ["native-tls", "gzip"] }
+windows-registry = "0.6"
+gpui-kit = { version = "1.1.0", default-features = false, features = ["gpui-pre"] }
+image = { version = "0.25", default-features = false, features = ["png", "webp"] }
+resvg = { version = "0.49", default-features = false }
+raw-window-handle = "0.6"
+
+[build-dependencies]
+embed-resource = "3"
+
+[dependencies.windows]
+version = "0.62"
+features = [
+    "Foundation", "Foundation_Collections", "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage_Streams",
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Security", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader",
+    "Win32_System_Threading", "Win32_System_Time", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging",
+]
+
+# Sterowanie oknem z testów. Nie wchodzi do gotowego programu.
+[features]
+driver = ["gpui-kit/driver", "gpui-kit/driver-in-release"]
+
+# Do pracy: szybki program, krótka kompilacja.
+[profile.quick]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
+# Rust writes the paths of the source files into the program, and with them your Windows user name.
+# Before you build a copy for other people, run this in PowerShell:
+# $env:CARGO_ENCODED_RUSTFLAGS = '-Ctarget-feature=+crt-static', "--remap-path-prefix=$HOME=~" -join [char]31
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

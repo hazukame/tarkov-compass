@@ -1,0 +1,3 @@
+# Biblioteka C w środku programu, więc działa też tam, gdzie nikt nie zainstalował Visual C++.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
